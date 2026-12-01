@@ -46,7 +46,7 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
 
-      - uses: hendrikmuhs/ccache-action@f09c25b45002a07be2955cbe52e8cee55643f89d # v1.2.24
+      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
         with:
           key: ${{ runner.os }}-clangcl${{ matrix.suffix }}
           # Objects this build did not use are dropped before saving.
@@ -136,7 +136,7 @@ jobs:
           path: ffmpeg-min/out
           key: ffmpeg-min${{ matrix.suffix }}-${{ hashFiles('tools/build_ffmpeg_min.sh') }}
 
-      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         if: steps.ffmpeg.outputs.cache-hit != 'true'
         with:
           msystem: ${{ matrix.msystem }}
